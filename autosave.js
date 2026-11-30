@@ -17,7 +17,14 @@ function restoreFromStorage()
 
     if (save == null) return;
 
-    load(save);
+    try
+    {
+        load(save);
+    }
+    catch (e)
+    {
+        console.log("Autosave is corrupted, ignoring it", e);
+    }
 }
 
 function autosaveRoutine()

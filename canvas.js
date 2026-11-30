@@ -90,7 +90,7 @@ function drawCrosshair()
     const crossPixelPos = v2sight2v2pixel(v2disposSight2v2sight(crossSightPos));
     const crossCanvasPos = v2pixel2v2canvas(crossPixelPos);
 
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.5)";
+    ctx.strokeStyle = "rgba(" + themeColors().fg + ", 0.5)";
     ctx.beginPath();
 
     ctx.moveTo(0, crossCanvasPos.y);
@@ -112,7 +112,7 @@ function drawGrid()
         const alpha = 0.25 * Math.pow(0.7, z - 1);
         const gridStep = gridSize * Math.pow(0.1, z - 1);
 
-        ctx.strokeStyle = "rgba(0, 0, 0, " + alpha.toString() + ")";
+        ctx.strokeStyle = "rgba(" + themeColors().fg + ", " + alpha.toString() + ")";
         ctx.beginPath();
 
         for (let i = -0.5; i <= 0.5; i += gridStep)
@@ -215,7 +215,7 @@ function drawStuff()
 
     for (const [id, object] of objects)
     {
-        const color = !object.selected ? "rgba(0, 0, 0, " + opacity + ")" : "rgba(0, 0, 255, " + timeSin.toString() + ")";
+        const color = !object.selected ? "rgba(" + reticleRgb() + ", " + opacity + ")" : "rgba(" + selectionRgb() + ", " + timeSin.toString() + ")";
         const width = !object.selected ? 1 : 3;
 
         drawStuffObject(object, color, width, (point, x, y, r, sx, sy) => { return point; });
@@ -225,7 +225,7 @@ function drawStuff()
     {
         for (const [id, object] of objects)
         {
-            drawStuffObject(object, "rgba(0, 128, 0, 0.5)", 1, massTransformPoint);
+            drawStuffObject(object, "rgba(" + themeColors().ghost + ", 0.5)", 1, massTransformPoint);
         }
     }
 
@@ -261,8 +261,8 @@ function drawGhost()
 
     ctx.lineWidth = 1;
 
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.1)";
-    ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+    ctx.strokeStyle = "rgba(" + reticleRgb() + ", 0.3)";
+    ctx.fillStyle = "rgba(" + reticleRgb() + ", 0.3)";
 
     function drawCircle(x, y, r)
     {
@@ -380,7 +380,7 @@ function drawReference(index)
     catch (e)
     {
         ref.obj = null;
-        alert(lang === ru ? "Картинка не найдена/не подходит!" : "Image not found/not applicable!");
+        alert(lang.msgImageNotFound);
     }
     ctx.globalAlpha = 1;
 }

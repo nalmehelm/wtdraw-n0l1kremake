@@ -1,5 +1,8 @@
 const ru =
     {
+        code: "ru",
+        langCode: "RU",
+
         refUrlTitle: "URL картинки",
         refFileTitle: "Файл картинки",
         loadRefButton: "Загрузить",
@@ -9,7 +12,7 @@ const ru =
         exportButton: "Экспортировать прицел",
 
         saveButton: "Сохранить в файл",
-        loadButton: "Загрузить из файла",
+        loadButton: "Загрузить из файла (.json / .blk)",
         infoDeleteButton: "Удалить объект",
 
         toolTitle: "Инструмент",
@@ -55,11 +58,129 @@ const ru =
 
         disclaimerText: "Привет! Спасибо, что пользуетесь WTDraw.<br>После публикации приложения портал WT Live постепенно заполонили нарисованные в нём прицелы.<br>Зачастую – сомнительной релевантности, а то и уместности на официальном ресурсе. <img src='https://media.zenfs.com/en/indiewire_268/12869d9892bfb375856e46cb5a54304e' style='width: 100px'><br>Моё видение заключается в том, что портал предназначен для полезных большинству игроков поделий,<br>вроде исторических прицелов или прицелов для симуляторных боёв. Пинапы и мемы, особенно локальные, не должны заполнять собой всю его ленту.<br>Я не ограничиваю работу приложения WTDraw, но прошу о двух простых одолжениях:<br>1. Избегайте публикации заведомо нишевых творений, вне зависимости от качества исполнения. Используйте для этого неофициальные сообщества.<br>2. При публикации прицелов, сделанных в WTDraw, добавляйте в описание хештег <b>#wtdraw</b>,<br>чтобы пользователи при желании могли отфильтровывать нежелаемые посты. По возможности добавьте этот хештег в описание уже опубликованных постов.<br>Вместе мы можем сделать портал WT Live опрятнее. Приятного использования WTDraw.<br><br>Click the language button in the bottom-left to read in English",
         disclaimerButton: "Понятно, скрыть окно",
-        hashtag: "Добавляйте хештег <b>#wtdraw</b> при публикации на WT Live!"
+        hashtag: "Добавляйте хештег <b>#wtdraw</b> при публикации на WT Live!",
+
+        themeToLight: "Светлая тема",
+        reticleColorTitle: "Цвет прицела",
+        color_auto: "Авто (по теме)",
+        color_white: "Белый",
+        color_lightGreen: "Светло-зелёный",
+        color_green: "Зелёный",
+        color_lime: "Салатовый",
+        color_yellow: "Жёлтый",
+        color_orange: "Оранжевый",
+        color_red: "Красный",
+        color_cyan: "Голубой",
+        color_blue: "Синий",
+        color_black: "Чёрный",
+        themeToDark: "Тёмная тема",
+        langButtonTitle: "Сменить язык",
+
+        msgClearConfirm: "Рисунок будет полностью стёрт, продолжить?",
+        msgQuadsConvex: "Четырёхугольники должны быть только выпуклыми!",
+        msgNothingToExport: "Нечего экспортировать!",
+        msgCopiedSaveCopy: "Скопировано в буфер обмена! Сохранить копию в файл?",
+        msgImageNotFound: "Картинка не найдена/не подходит!",
+        msgBlk2json: "Дисклеймер: эта программа сделана третьим лицом для конвертации .blk-файла готового прицела в .json-файл для работы в WTDraw. Она представляет собой .exe-файл, исполняемый на вашем компьютере. Разработчик WTDraw не несёт ответственности за функциональность и результат работы этой программы. Перейти на страницу программы на WT Live?",
+        msgLoadFailed: "Не удалось загрузить файл: формат не распознан (ожидается .json от WTDraw или .blk прицела).",
+        msgBlkEmpty: "В .blk-файле не найдено ни линий (drawLines), ни четырёхугольников (drawQuads).",
+        msgBlkLoaded: "Импортировано из .blk: линий — {lines}, четырёхугольников — {quads}."
+    };
+
+const uk =
+    {
+        code: "uk",
+        langCode: "UA",
+
+        refUrlTitle: "URL зображення",
+        refFileTitle: "Файл зображення",
+        loadRefButton: "Завантажити",
+        sizeRefTitle: "Розмір зображення",
+        shiftRefTitle: "Зміщення зображення",
+        refOpacityTitle: "Непрозорість зображення",
+        exportButton: "Експортувати приціл",
+
+        saveButton: "Зберегти у файл",
+        loadButton: "Завантажити з файлу (.json / .blk)",
+        infoDeleteButton: "Видалити об'єкт",
+
+        toolTitle: "Інструмент",
+        toolsLinesButton: "Лінії",
+        toolsQuadsButton: "Чотирикутники",
+        opacityTitle: "Непрозорість",
+        objectsTitle: "Об'єкти",
+
+        selObjectTitle: "Вибраний об'єкт",
+        saveFileNameTitle: "Назва файлу",
+        nameInfo: "Назва",
+
+        startX: "Початок X",
+        startY: "Початок Y",
+        endX: "Кінець X",
+        endY: "Кінець Y",
+
+        pos1X: "Вершина 1 X",
+        pos2X: "Вершина 2 X",
+        pos3X: "Вершина 3 X",
+        pos4X: "Вершина 4 X",
+        pos1Y: "Вершина 1 Y",
+        pos2Y: "Вершина 2 Y",
+        pos3Y: "Вершина 3 Y",
+        pos4Y: "Вершина 4 Y",
+
+        line: "Лінія",
+        quad: "Чотирикутник",
+
+        hintsText: "[ПКМ] - Рухати полотно, [ЛКМ] - Малювати, [СКМ] - Вибрати об'єкт, [Ctrl] - Прив'язати курсор до наявної вершини<br>" +
+        "[Коліщатко] - Масштабування, [Ctrl+Z] - Скасувати, [Ctrl+A] - Скинути вибір об'єкта, [Delete] - Видалити вибраний об'єкт",
+
+        massLabel: "Перетворення малюнка",
+        massXLabel: "Зміщення X",
+        massYLabel: "Зміщення Y",
+        massRLabel: "Поворот",
+        massSXLabel: "Масштаб X",
+        massSYLabel: "Масштаб Y",
+        massB: "Застосувати",
+
+        clearButton: "Очистити",
+        autosaveManually: "Примусово автозберегти",
+
+        disclaimerText: "Привіт! Дякуємо, що користуєтеся WTDraw.<br>Після публікації застосунку портал WT Live поступово заполонили намальовані в ньому приціли.<br>Часто – сумнівної доречності для офіційного ресурсу. <img src='https://media.zenfs.com/en/indiewire_268/12869d9892bfb375856e46cb5a54304e' style='width: 100px'><br>Я бачу портал як місце для корисних більшості гравців робіт,<br>як-от історичних прицілів або прицілів для симуляторних боїв. Пінапи та меми, особливо локальні, не повинні заповнювати всю стрічку.<br>Я не обмежую роботу WTDraw, але прошу про дві прості послуги:<br>1. Уникайте публікації свідомо нішевих робіт, незалежно від якості виконання. Використовуйте для цього неофіційні спільноти.<br>2. Публікуючи приціли, зроблені у WTDraw, додавайте в опис хештег <b>#wtdraw</b>,<br>щоб користувачі за бажанням могли відфільтровувати небажані пости. За можливості додайте цей хештег до вже опублікованих постів.<br>Разом ми можемо зробити портал WT Live охайнішим. Приємного користування WTDraw.",
+        disclaimerButton: "Зрозуміло, сховати вікно",
+        hashtag: "Додавайте хештег <b>#wtdraw</b> під час публікації на WT Live!",
+
+        themeToLight: "Світла тема",
+        reticleColorTitle: "Колір прицілу",
+        color_auto: "Авто (за темою)",
+        color_white: "Білий",
+        color_lightGreen: "Світло-зелений",
+        color_green: "Зелений",
+        color_lime: "Салатовий",
+        color_yellow: "Жовтий",
+        color_orange: "Помаранчевий",
+        color_red: "Червоний",
+        color_cyan: "Блакитний",
+        color_blue: "Синій",
+        color_black: "Чорний",
+        themeToDark: "Темна тема",
+        langButtonTitle: "Змінити мову",
+
+        msgClearConfirm: "Малюнок буде повністю стерто, продовжити?",
+        msgQuadsConvex: "Чотирикутники мають бути лише опуклими!",
+        msgNothingToExport: "Нічого експортувати!",
+        msgCopiedSaveCopy: "Скопійовано в буфер обміну! Зберегти копію у файл?",
+        msgImageNotFound: "Зображення не знайдено/не підходить!",
+        msgBlk2json: "Дисклеймер: цю програму створила третя особа для конвертації .blk-файлу готового прицілу в .json-файл для роботи у WTDraw. Це .exe-файл, що виконується на вашому комп'ютері. Розробник WTDraw не несе відповідальності за функціональність і результат роботи цієї програми. Перейти на сторінку програми на WT Live?",
+        msgLoadFailed: "Не вдалося завантажити файл: формат не розпізнано (очікується .json з WTDraw або .blk прицілу).",
+        msgBlkEmpty: "У .blk-файлі не знайдено ні ліній (drawLines), ні чотирикутників (drawQuads).",
+        msgBlkLoaded: "Імпортовано з .blk: ліній — {lines}, чотирикутників — {quads}."
     };
 
 const en =
     {
+        code: "en",
+        langCode: "EN",
+
         refUrlTitle: "Image URL",
         refFileTitle: "Image file",
         loadRefButton: "Load",
@@ -69,7 +190,7 @@ const en =
         exportButton: "Export sight",
 
         saveButton: "Save to file",
-        loadButton: "Load from file",
+        loadButton: "Load from file (.json / .blk)",
         infoDeleteButton: "Delete object",
 
         toolTitle: "Tool",
@@ -115,8 +236,38 @@ const en =
 
         disclaimerText: "Hello! Thank you for using WTDraw.<br>After its release the WT Live portal has been flooded with sights drawn in it.<br>Quite often – of questionable relevance for an official resource. <img src='https://media.zenfs.com/en/indiewire_268/12869d9892bfb375856e46cb5a54304e' style='width: 100px'><br>My vision is that the portal is meant for the creations relevant to the masses, such as historical or simulator battles sights.<br>Pinups and memes, especially local, should not fill up the feed.<br>I am not restricting WTDraw's usage, but will ask for two favors:<br>1. Avoid publishing obviously niche creations, no matter the quality. Use unofficial communities for this.<br>2. When publishing sights drawn via WTDraw, add a <b>#wtdraw</b> hashtag to the description, so users could filter out the posts on demand.<br>If possible, add the hashtag to the existing posts.<br>Together we can tidy up WT Live. Have fun using WTDraw.",
         disclaimerButton: "Understood, close the window",
-        hashtag: "Add the <b>#wtdraw</b> hashtag when uploading to WT Live!"
+        hashtag: "Add the <b>#wtdraw</b> hashtag when uploading to WT Live!",
+
+        themeToLight: "Light theme",
+        reticleColorTitle: "Reticle color",
+        color_auto: "Auto (follows theme)",
+        color_white: "White",
+        color_lightGreen: "Light green",
+        color_green: "Green",
+        color_lime: "Lime",
+        color_yellow: "Yellow",
+        color_orange: "Orange",
+        color_red: "Red",
+        color_cyan: "Cyan",
+        color_blue: "Blue",
+        color_black: "Black",
+        themeToDark: "Dark theme",
+        langButtonTitle: "Change language",
+
+        msgClearConfirm: "The drawing will be entirely cleared, continue?",
+        msgQuadsConvex: "Quads must only be convex!",
+        msgNothingToExport: "There is nothing to export!",
+        msgCopiedSaveCopy: "Copied to the clipboard! Save a copy to a file?",
+        msgImageNotFound: "Image not found/not applicable!",
+        msgBlk2json: "Disclaimer: this third-party program converts the .blk sight file into a .json file to work with in WTDraw. It is an .exe file, executable on your PC. WTDraw developer is not responsible for its functionality and results. Go to the program's WT Live page?",
+        msgLoadFailed: "Failed to load the file: unknown format (expected a WTDraw .json or a sight .blk).",
+        msgBlkEmpty: "No lines (drawLines) or quads (drawQuads) were found in the .blk file.",
+        msgBlkLoaded: "Imported from .blk: {lines} lines, {quads} quads."
     };
+
+const languages = { ru: ru, uk: uk, en: en };
+const languageOrder = [ "ru", "uk", "en" ]; // Order of cycling with the language button
+const LANG_STORAGE_KEY = "wtdraw-lang";
 
 const langDependent =
     [
@@ -156,42 +307,65 @@ const langDependent =
 
         "disclaimerText",
         "disclaimerButton",
-        "hashtag"
+        "hashtag",
+
+        "langCode",
+        "reticleColorTitle"
     ];
 
 function changeLang(to)
 {
-    if (!to)
+    if (!to || !languages[to])
     {
-        to = (lang === ru) ? "en" : "ru";
+        const currentIndex = languageOrder.indexOf(lang.code);
+        to = languageOrder[(currentIndex + 1) % languageOrder.length];
     }
 
-    switch (to)
-    {
-        case "ru":
-            lang = ru;
-            break;
+    lang = languages[to];
+    document.documentElement.lang = lang.code;
 
-        case "en":
-            lang = en;
-            break;
+    try
+    {
+        localStorage.setItem(LANG_STORAGE_KEY, lang.code);
+    }
+    catch (e)
+    {
+
     }
 
     for (const name of langDependent)
     {
-        try
-        {
-            el(name).innerHTML = lang[name];
-        }
-        catch (e)
-        {
-            
-        }
+        const element = el(name);
+        if (element != null) element.innerHTML = lang[name];
     }
 
+    const toolsLinesButton = el("toolsLinesButton");
+    if (toolsLinesButton != null) toolsLinesButton.title = lang.toolsLinesButton;
+    const toolsQuadsButton = el("toolsQuadsButton");
+    if (toolsQuadsButton != null) toolsQuadsButton.title = lang.toolsQuadsButton;
+    const langButton = el("langButton");
+    if (langButton != null) langButton.title = lang.langButtonTitle;
+
+    updateThemeButton();
+    if (typeof updateReticleColorTitles === "function") updateReticleColorTitles();
     showInfo(selectedId);
 }
 
 let lang = ru;
 
-changeLang("ru");
+function getSavedLang()
+{
+    try
+    {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved != null && languages[saved]) return saved;
+    }
+    catch (e)
+    {
+
+    }
+
+    return "ru";
+}
+
+changeLang(getSavedLang());

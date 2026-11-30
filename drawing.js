@@ -37,7 +37,7 @@ function nextId()
 
 function clearEverything()
 {
-    if (confirm(lang === ru ? "Рисунок будет полностью стёрт, продолжить?" : "The drawing will be entirely cleared, continue?"))
+    if (confirm(lang.msgClearConfirm))
     {
         load("{}");
     }
@@ -143,7 +143,7 @@ function endDrawing(pos)
                 }
                 else
                 {
-                    alert(lang === ru ? "Четырёхугольники должны быть только выпуклыми!" : "Quads must only be convex!");
+                    alert(lang.msgQuadsConvex);
 
                     quadPos = [];
                 }
@@ -429,13 +429,13 @@ function exportToClipboard()
 
     if (objects.size === 0)
     {
-        alert(lang === ru ? "Нечего экспортировать!" : "There is nothing to export!");
+        alert(lang.msgNothingToExport);
     }
     else
     {
         navigator.clipboard.writeText(string);
 
-        if (confirm(lang === ru ? "Скопировано в буфер обмена! Сохранить копию в файл?" : "Copied to the clipboard! Save a copy to a file?"))
+        if (confirm(lang.msgCopiedSaveCopy))
         {
             saveExport(string);
         }
@@ -444,10 +444,7 @@ function exportToClipboard()
 
 function blk2json()
 {
-    const stringRu = "Дисклеймер: эта программа сделана третьим лицом для конвертации .blk-файла готового прицела в .json-файл для работы в WTDraw. Она представляет собой .exe-файл, исполняемый на вашем компьютере. Разработчик WTDraw не несёт ответственности за функциональность и результат работы этой программы. Перейти на страницу программы на WT Live?";
-    const stringEn = "Disclaimer: this third-party program converts the .blk sight file into a .json file to work with in WTDraw. It is an .exe file, executable on your PC. WTDraw developer is not responsible for its functionality and results. Go to the program's WT Live page?";
-    
-    if (confirm(lang === ru ? stringRu : stringEn))
+    if (confirm(lang.msgBlk2json))
     {
         window.open("https://live.warthunder.com/post/1140580/en/", '_blank');
     }
