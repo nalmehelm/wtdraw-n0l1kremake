@@ -24,8 +24,8 @@ function render()
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     for (let i = 0; i < 3; i++) drawReference(i);
-    drawGrid();
-    drawCrosshair();
+    if (baseShowsGrid()) drawGrid();
+    if (baseShowsCrosshair()) drawCrosshair();
     drawStuff();
     drawArrows();
     drawGhost();
@@ -107,16 +107,22 @@ function drawGrid()
 {
     ctx.lineWidth = 1;
 
-    for (let z = 1; (0.5 * Math.pow(10, z - 1) < screenZoom) || (z === 1); z++)
+    const baseStep = baseGridStep();
+
+    // Sub-grids appear while zooming in; their step must not get absurdly small
+    for (let z = 1; ((0.5 * Math.pow(10, z - 1) < screenZoom) || (z === 1)) && baseStep * Math.pow(0.1, z - 1) >= 0.00005; z++)
     {
         const alpha = 0.25 * Math.pow(0.7, z - 1);
-        const gridStep = gridSize * Math.pow(0.1, z - 1);
+        const gridStep = baseStep * Math.pow(0.1, z - 1);
 
         ctx.strokeStyle = "rgba(" + themeColors().fg + ", " + alpha.toString() + ")";
         ctx.beginPath();
 
-        for (let i = -0.5; i <= 0.5; i += gridStep)
+        // Lines are counted from the center, so the grid always passes through the crosshair
+        const rows = Math.floor(0.5 / gridStep + 1e-9);
+        for (let k = -rows; k <= rows; k++)
         {
+            const i = k * gridStep;
             const from = v2disposSight2v2canvas({ x: -1, y: i });
             const to = v2disposSight2v2canvas({ x: 1, y: i });
 
@@ -124,8 +130,10 @@ function drawGrid()
             ctx.lineTo(to.x, to.y);
         }
 
-        for (let j = -1; j <= 1; j += gridStep)
+        const columns = Math.floor(1 / gridStep + 1e-9);
+        for (let k = -columns; k <= columns; k++)
         {
+            const j = k * gridStep;
             const from = v2disposSight2v2canvas({ x: j, y: -0.5 });
             const to = v2disposSight2v2canvas({ x: j, y: 0.5 });
 

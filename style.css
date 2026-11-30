@@ -214,6 +214,17 @@ input.num
     width: 54px;
 }
 
+select
+{
+    font: inherit;
+    color: var(--text);
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px;
+    min-width: 0;
+}
+
 input[type="range"]
 {
     width: 100%;
@@ -333,8 +344,18 @@ summary > span
 
 #langCode
 {
-    font-weight: bold;
     min-width: 32px;
+    padding: 3px 5px;
+    line-height: 0;
+}
+
+#langFlag
+{
+    width: 24px;
+    height: 15px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.5);
 }
 
 #themeButton

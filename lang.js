@@ -2,6 +2,7 @@ const ru =
     {
         code: "ru",
         langCode: "RU",
+        flag: "flags/ru.png",
 
         refUrlTitle: "URL картинки",
         refFileTitle: "Файл картинки",
@@ -62,6 +63,12 @@ const ru =
 
         themeToLight: "Светлая тема",
         reticleColorTitle: "Цвет прицела",
+        baseTitle: "Основа",
+        base_standard: "Стандартная сетка",
+        base_custom: "Своя сетка",
+        base_crosshair: "Только перекрестие",
+        base_none: "Пусто",
+        baseStepTitle: "Шаг сетки (высота экрана = 1)",
         color_auto: "Авто (по теме)",
         color_white: "Белый",
         color_lightGreen: "Светло-зелёный",
@@ -91,6 +98,7 @@ const uk =
     {
         code: "uk",
         langCode: "UA",
+        flag: "flags/ua.webp",
 
         refUrlTitle: "URL зображення",
         refFileTitle: "Файл зображення",
@@ -151,6 +159,12 @@ const uk =
 
         themeToLight: "Світла тема",
         reticleColorTitle: "Колір прицілу",
+        baseTitle: "Основа",
+        base_standard: "Стандартна сітка",
+        base_custom: "Своя сітка",
+        base_crosshair: "Лише перехрестя",
+        base_none: "Порожньо",
+        baseStepTitle: "Крок сітки (висота екрана = 1)",
         color_auto: "Авто (за темою)",
         color_white: "Білий",
         color_lightGreen: "Світло-зелений",
@@ -180,6 +194,7 @@ const en =
     {
         code: "en",
         langCode: "EN",
+        flag: "flags/en.webp",
 
         refUrlTitle: "Image URL",
         refFileTitle: "Image file",
@@ -240,6 +255,12 @@ const en =
 
         themeToLight: "Light theme",
         reticleColorTitle: "Reticle color",
+        baseTitle: "Base",
+        base_standard: "Standard grid",
+        base_custom: "Custom grid",
+        base_crosshair: "Crosshair only",
+        base_none: "Empty",
+        baseStepTitle: "Grid step (screen height = 1)",
         color_auto: "Auto (follows theme)",
         color_white: "White",
         color_lightGreen: "Light green",
@@ -295,10 +316,11 @@ const langDependent =
 
         "clearButton",
 
-        "langCode",
+
         "refFileButton",
         "refSectionTitle",
-        "reticleColorTitle"
+        "reticleColorTitle",
+        "baseTitle"
     ];
 
 function changeLang(to)
@@ -351,11 +373,15 @@ function changeLang(to)
     el("saveFileName").placeholder = lang.saveFileNameTitle;
     el("refUrl").placeholder = lang.refUrlTitle;
 
+    const langFlag = el("langFlag");
+    if (langFlag != null) { langFlag.src = lang.flag; langFlag.alt = lang.langCode; }
+
     const langButton = el("langCode");
     if (langButton != null) langButton.title = lang.langButtonTitle;
 
     updateThemeButton();
     if (typeof updateReticleColorTitles === "function") updateReticleColorTitles();
+    if (typeof updateBaseTitles === "function") updateBaseTitles();
     showInfo(selectedId);
 }
 
