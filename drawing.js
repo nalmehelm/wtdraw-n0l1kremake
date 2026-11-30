@@ -384,7 +384,8 @@ function showInfo(id)
 
 function exportToClipboard()
 {
-    let string = "";
+    // Full sight file: base (header) + drawn lines and quads
+    let string = sightBaseExportHeader();
 
     let areLinesPresent = false;
     let areQuadsPresent = false;
@@ -471,6 +472,14 @@ let snapping = false;
 
 document.onkeydown = (e) =>
 {
+    // Don't steal Delete / Ctrl+A / Ctrl+Z while typing in a field
+    const target = e.target;
+    if (target != null && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT"))
+    {
+        if (e.code === "Escape" && target.id === "sightBaseText") closeSightBaseEditor();
+        return;
+    }
+
     if (e.code === "KeyZ" && e.ctrlKey)
     {
         e.preventDefault();

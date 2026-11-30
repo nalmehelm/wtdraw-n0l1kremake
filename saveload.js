@@ -1,8 +1,13 @@
 const saver = el("saver");
 
+const SIGHT_BASE_SAVE_KEY = "__sightBase";
+
 function formSaveData()
 {
     const data = Object.fromEntries(objects);
+
+    // The sight base (.blk header) is stored under a reserved key
+    if (typeof sightBaseSaveData === "function") data[SIGHT_BASE_SAVE_KEY] = sightBaseSaveData();
 
     return JSON.stringify(data);
 }
@@ -12,8 +17,8 @@ async function save()
     const file = new Blob([formSaveData()], {type: "application/json"});
     saver.href = URL.createObjectURL(file);
 
-    const name = el("saveFileName").value;
-    saver.download = name.length !== 0 ? name : "sight";
+    const name = el("saveFileName").value.trim();
+    saver.download = (name.length !== 0 ? name : "sight").replace(/\.json$/i, "") + ".json";
     saver.click();
 }
 
@@ -67,9 +72,19 @@ function importFromText(text, fileName)
         return;
     }
 
+    const header = extractSightBase(text);
+
     if (parsed.lines + parsed.quads === 0)
     {
-        alert(lang.msgBlkEmpty);
+        if (header.length === 0)
+        {
+            alert(lang.msgBlkEmpty);
+            return;
+        }
+
+        // A sight without drawings: take only its base
+        setSightBase(header, "custom");
+        alert(lang.msgBlkBaseOnly);
         return;
     }
 
@@ -78,6 +93,13 @@ function importFromText(text, fileName)
     unselectAnyObjects();
     showInfo(null);
     clearEvents();
+
+    if (header.length > 0) setSightBase(header, "custom");
+
+    if (typeof fileName === "string" && fileName.length > 0)
+    {
+        el("saveFileName").value = fileName.replace(/\.[^.]*$/, "");
+    }
 
     alert(lang.msgBlkLoaded.replace("{lines}", parsed.lines).replace("{quads}", parsed.quads));
 }
@@ -95,6 +117,10 @@ function load(rawData)
     {
         throw new Error("Save data is not an object");
     }
+
+    const base = data[SIGHT_BASE_SAVE_KEY];
+    delete data[SIGHT_BASE_SAVE_KEY];
+    if (base != null && typeof applySightBaseSaveData === "function") applySightBaseSaveData(base);
 
     objects = new Map(Object.entries(data));
     refreshObjectsList();
@@ -195,7 +221,7 @@ async function saveExport(data)
     const file = new Blob([data], {type: "text/plain"});
     saver.href = URL.createObjectURL(file);
 
-    const name = el("saveFileName").value;
-    saver.download = name.length !== 0 ? name : "sight";
+    const name = el("saveFileName").value.trim();
+    saver.download = (name.length !== 0 ? name : "sight").replace(/\.blk$/i, "") + ".blk";
     saver.click();
 }

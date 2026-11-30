@@ -26,6 +26,7 @@ function render()
     for (let i = 0; i < 3; i++) drawReference(i);
     if (baseShowsGrid()) drawGrid();
     if (baseShowsCrosshair()) drawCrosshair();
+    drawSightBasePreview();
     drawStuff();
     drawArrows();
     drawGhost();
@@ -100,6 +101,33 @@ function drawCrosshair()
     ctx.lineTo(crossCanvasPos.x, canvas.height);
 
     ctx.closePath();
+    ctx.stroke();
+}
+
+// Standard elements of the sight base that do not depend on the vehicle's ballistics
+function drawSightBasePreview()
+{
+    const lines = sightBaseCentralLines();
+    if (!lines.vert && !lines.horz) return;
+
+    const center = v2disposSight2v2canvas({ x: 0, y: 0 });
+
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(" + reticleRgb() + ", " + el("opacityInput").value + ")";
+    ctx.beginPath();
+
+    if (lines.horz)
+    {
+        ctx.moveTo(0, center.y);
+        ctx.lineTo(canvas.width, center.y);
+    }
+
+    if (lines.vert)
+    {
+        ctx.moveTo(center.x, 0);
+        ctx.lineTo(center.x, canvas.height);
+    }
+
     ctx.stroke();
 }
 
