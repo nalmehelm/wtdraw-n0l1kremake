@@ -44,6 +44,19 @@ function autosaveRoutine()
 restoreFromStorage();
 setInterval(autosaveRoutine, 1 * 60 * 1000);
 
+// Replaces the removed "Force autosave" button: the drawing is always saved when the page is closed
+window.addEventListener("beforeunload", () =>
+{
+    try
+    {
+        saveToStorage();
+    }
+    catch (e)
+    {
+
+    }
+});
+
 const saveIcon = el("saveIcon");
 let saveNotification = null;
 let saveIconOpacity = 0;

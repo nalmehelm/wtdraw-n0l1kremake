@@ -6,13 +6,13 @@ const ru =
         refUrlTitle: "URL картинки",
         refFileTitle: "Файл картинки",
         loadRefButton: "Загрузить",
-        sizeRefTitle: "Размер картинки",
-        shiftRefTitle: "Смещение картинки",
-        refOpacityTitle: "Непрозрачность картинки",
+        sizeRefTitle: "Размер",
+        shiftRefTitle: "Смещение",
+        refOpacityTitle: "Непрозрачность",
         exportButton: "Экспортировать прицел",
 
-        saveButton: "Сохранить в файл",
-        loadButton: "Загрузить из файла (.json / .blk)",
+        saveButton: "Сохранить",
+        loadButton: "Открыть",
         infoDeleteButton: "Удалить объект",
 
         toolTitle: "Инструмент",
@@ -45,7 +45,7 @@ const ru =
         hintsText: "[ПКМ] - Двигать холст, [ЛКМ] - Рисовать, [СКМ] - Выбрать объект, [Ctrl] - Приклеить курсор к существующей вершине<br>" +
         "[Колёсико] - Масштабирование, [Ctrl+Z] - Отмена, [Ctrl+A] - Сброс выбора объекта, [Delete] - Удалить выбранный объект",
 
-        massLabel: "Преобразование рисунка",
+        massLabel: "Преобразование",
         massXLabel: "Смещение X",
         massYLabel: "Смещение Y",
         massRLabel: "Поворот",
@@ -95,13 +95,13 @@ const uk =
         refUrlTitle: "URL зображення",
         refFileTitle: "Файл зображення",
         loadRefButton: "Завантажити",
-        sizeRefTitle: "Розмір зображення",
-        shiftRefTitle: "Зміщення зображення",
-        refOpacityTitle: "Непрозорість зображення",
+        sizeRefTitle: "Розмір",
+        shiftRefTitle: "Зміщення",
+        refOpacityTitle: "Непрозорість",
         exportButton: "Експортувати приціл",
 
-        saveButton: "Зберегти у файл",
-        loadButton: "Завантажити з файлу (.json / .blk)",
+        saveButton: "Зберегти",
+        loadButton: "Відкрити",
         infoDeleteButton: "Видалити об'єкт",
 
         toolTitle: "Інструмент",
@@ -134,7 +134,7 @@ const uk =
         hintsText: "[ПКМ] - Рухати полотно, [ЛКМ] - Малювати, [СКМ] - Вибрати об'єкт, [Ctrl] - Прив'язати курсор до наявної вершини<br>" +
         "[Коліщатко] - Масштабування, [Ctrl+Z] - Скасувати, [Ctrl+A] - Скинути вибір об'єкта, [Delete] - Видалити вибраний об'єкт",
 
-        massLabel: "Перетворення малюнка",
+        massLabel: "Перетворення",
         massXLabel: "Зміщення X",
         massYLabel: "Зміщення Y",
         massRLabel: "Поворот",
@@ -184,13 +184,13 @@ const en =
         refUrlTitle: "Image URL",
         refFileTitle: "Image file",
         loadRefButton: "Load",
-        sizeRefTitle: "Image size",
-        shiftRefTitle: "Image shift",
-        refOpacityTitle: "Image opacity",
+        sizeRefTitle: "Size",
+        shiftRefTitle: "Shift",
+        refOpacityTitle: "Opacity",
         exportButton: "Export sight",
 
-        saveButton: "Save to file",
-        loadButton: "Load from file (.json / .blk)",
+        saveButton: "Save",
+        loadButton: "Open",
         infoDeleteButton: "Delete object",
 
         toolTitle: "Tool",
@@ -223,7 +223,7 @@ const en =
         hintsText: "[RMB] - Move canvas, [LMB] - Draw, [MMB] - Select object, [Ctrl] - Snap to vertices<br>" +
         "[Mouse Wheel] - Zoom, [Ctrl+Z] - Undo, [Ctrl+A] - Clear selection, [Delete] - Delete selected object",
 
-        massLabel: "Drawing transform",
+        massLabel: "Transform",
         massXLabel: "Shift X",
         massYLabel: "Shift Y",
         massRLabel: "Rotate",
@@ -271,9 +271,6 @@ const LANG_STORAGE_KEY = "wtdraw-lang";
 
 const langDependent =
     [
-        "refUrlTitle",
-        "refFileTitle",
-        "loadRefButton",
         "sizeRefTitle",
         "shiftRefTitle",
         "refOpacityTitle",
@@ -290,26 +287,17 @@ const langDependent =
         "objectsTitle",
 
         "selObjectTitle",
-        "saveFileNameTitle",
 
         "hintsText",
 
         "massLabel",
-        "massXLabel",
-        "massYLabel",
-        "massRLabel",
-        "massSXLabel",
-        "massSYLabel",
         "massB",
 
         "clearButton",
-        "autosaveManually",
-
-        "disclaimerText",
-        "disclaimerButton",
-        "hashtag",
 
         "langCode",
+        "refFileButton",
+        "refSectionTitle",
         "reticleColorTitle"
     ];
 
@@ -343,7 +331,27 @@ function changeLang(to)
     if (toolsLinesButton != null) toolsLinesButton.title = lang.toolsLinesButton;
     const toolsQuadsButton = el("toolsQuadsButton");
     if (toolsQuadsButton != null) toolsQuadsButton.title = lang.toolsQuadsButton;
-    const langButton = el("langButton");
+    const tooltips =
+        {
+            saveFileName: "saveFileNameTitle",
+            refUrl: "refUrlTitle",
+            loadRefButton: "loadRefButton",
+            loadButton: "loadButtonTitle",
+            massX: "massXLabel",
+            massY: "massYLabel",
+            massR: "massRLabel",
+            massSX: "massSXLabel",
+            massSY: "massSYLabel"
+        };
+    for (const id in tooltips)
+    {
+        const element = el(id);
+        if (element != null) element.title = lang[tooltips[id]];
+    }
+    el("saveFileName").placeholder = lang.saveFileNameTitle;
+    el("refUrl").placeholder = lang.refUrlTitle;
+
+    const langButton = el("langCode");
     if (langButton != null) langButton.title = lang.langButtonTitle;
 
     updateThemeButton();

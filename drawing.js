@@ -232,6 +232,9 @@ function unselectAnyObjects()
     }
 
     selectedId = null;
+
+    const infoMenu = el("infoMenu");
+    if (infoMenu != null) infoMenu.style.display = "none";
 }
 
 let selectedId = null;
@@ -262,12 +265,17 @@ function showInfo(id)
 
     if (objects.has(selectedId)) objects.get(selectedId).selected = false;
 
-    hide(el("infoDeleteButton"));
-
     selectedId = id;
-    if (id == null) return;
 
-    show(el("infoDeleteButton"));
+    // The info panel is shown only while an object is selected
+    const infoMenu = el("infoMenu");
+    if (id == null || !objects.has(id))
+    {
+        selectedId = null;
+        infoMenu.style.display = "none";
+        return;
+    }
+    infoMenu.style.display = "";
 
     const obj = objects.get(id);
     obj.selected = true;
